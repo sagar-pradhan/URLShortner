@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>URL Shortener</title>
+    <meta charset="UTF-8">
+
+    <!-- Bootstrap (CDN) -->
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <!-- Optional: inline minimal styling so page doesn’t look broken -->
+    <style>
+        body {
+            background: #f2f2f2;
+        }
+        .login-page {
+            width: 360px;
+            padding: 8% 0 0;
+            margin: auto;
+        }
+        .form {
+            background: #ffffff;
+            padding: 45px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .form input {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-page">
+    <div class="heading text-center">
+        <h3>Dashboard</h3>
+    </div>
+
+    <div class="form">
+
+        <!-- Register -->
+        <form th:action="@{/register}" method="post" class="register-form">
+            <input type="text" name="username" placeholder="UserName"/>
+            <input type="password" name="password" placeholder="password"/>
+            <input type="email" name="email" placeholder="email address"/>
+            <button type="submit" class="btn btn-primary btn-block">Create</button>
+        </form>
+
+        <hr>
+
+        <!-- Login -->
+        <form th:action="@{/login}" method="post" class="login-form">
+            <input type="text" name="username" placeholder="username"/>
+            <input type="password" name="password" placeholder="password"/>
+            <button type="submit" class="btn btn-success btn-block">Login</button>
+
+            <p class="text-danger" th:if="${error}" th:text="${error}"></p>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
